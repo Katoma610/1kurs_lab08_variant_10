@@ -103,3 +103,31 @@ int array_max(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols,
     *out_idx_col = idx_col;
     return RET_SUCCESS;
 }
+
+int array_sum_main_diag(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols, int* out) {
+    if (rows > MAX_ROWS || cols > MAX_COLS || rows != cols || !out) {
+        return RET_FAIL;
+    }
+
+    int s = 0;
+    for (size_t i = 0; i < rows; i++) {
+        s += arr[i][i];
+    }
+
+    *out = s;
+    return RET_SUCCESS;
+}
+
+int array_sum_sec_diag(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols, int* out) {
+    if (rows > MAX_ROWS || cols > MAX_COLS || rows != cols || !out) {
+        return RET_FAIL;
+    }
+
+    int s = 0;
+    for (size_t i = 0; i < rows; i++) {
+        s += arr[i][cols - 1 - i];
+    }
+
+    *out = s;
+    return RET_SUCCESS;
+}

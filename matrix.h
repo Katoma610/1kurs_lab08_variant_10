@@ -17,4 +17,7 @@ int array_sum_col(int arr[MAX_ROWS][MAX_COLS], const size_t col, const size_t ro
 
 int array_max(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols, int* out_idx_row, int* out_idx_col);
 
+int array_sum_main_diag(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols, int* out);
+int array_sum_sec_diag(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols, int* out);
+
 #endif
