@@ -47,7 +47,7 @@ int fill_b(int b[MAX_ROWS][MAX_COLS], int a[MAX_ROWS][MAX_COLS], const size_t ro
     return RET_SUCCESS;
 }
 
-int array_sum_row(int arr[MAX_ROWS][MAX_COLS], size_t row, size_t cols, int* out) {
+int array_sum_row(int arr[MAX_ROWS][MAX_COLS], const size_t row, const size_t cols, int* out) {
     if (!out || row >= MAX_ROWS || cols > MAX_COLS) {
         return RET_FAIL;
     }
@@ -61,7 +61,7 @@ int array_sum_row(int arr[MAX_ROWS][MAX_COLS], size_t row, size_t cols, int* out
     return RET_SUCCESS;
 }
 
-int array_sum_col(int arr[MAX_ROWS][MAX_COLS], size_t col, size_t rows, int* out) {
+int array_sum_col(int arr[MAX_ROWS][MAX_COLS], const size_t col, const size_t rows, int* out) {
     if (!out || col >= MAX_COLS || rows > MAX_ROWS) {
         return RET_FAIL;
     }
@@ -72,5 +72,34 @@ int array_sum_col(int arr[MAX_ROWS][MAX_COLS], size_t col, size_t rows, int* out
     }
 
     *out = s;
+    return RET_SUCCESS;
+}
+
+int array_max(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols, int* out_idx_row, int* out_idx_col) {
+    if (rows > MAX_ROWS || cols > MAX_COLS || !out_idx_row || !out_idx_col) {
+        return RET_FAIL;
+    }
+
+    if (rows == 0 || cols == 0) {
+        *out_idx_row = *out_idx_col = -1;
+        return RET_SUCCESS;
+    }
+
+    int max = arr[0][0];
+    int idx_row = 0;
+    int idx_col = 0;
+
+    for (size_t i = 0; i < rows; i++) {
+        for (size_t j = 0; j < cols; j++) {
+            if (arr[i][j] > max) {
+                max = arr[i][j];
+                idx_row = i;
+                idx_col = j;
+            }
+        }
+    }
+
+    *out_idx_row = idx_row;
+    *out_idx_col = idx_col;
     return RET_SUCCESS;
 }
