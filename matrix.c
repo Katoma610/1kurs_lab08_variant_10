@@ -46,3 +46,31 @@ int fill_b(int b[MAX_ROWS][MAX_COLS], int a[MAX_ROWS][MAX_COLS], const size_t ro
     *out_idx = min_row;
     return RET_SUCCESS;
 }
+
+int array_sum_row(int arr[MAX_ROWS][MAX_COLS], size_t row, size_t cols, int* out) {
+    if (!out || row >= MAX_ROWS || cols > MAX_COLS) {
+        return RET_FAIL;
+    }
+
+    int s = 0;
+    for (size_t i = 0; i < cols; i++) {
+        s += arr[row][i];
+    }
+
+    *out = s;
+    return RET_SUCCESS;
+}
+
+int array_sum_col(int arr[MAX_ROWS][MAX_COLS], size_t col, size_t rows, int* out) {
+    if (!out || col >= MAX_COLS || rows > MAX_ROWS) {
+        return RET_FAIL;
+    }
+
+    int s = 0;
+    for (size_t i = 0; i < rows; i++) {
+        s += arr[i][col];
+    }
+
+    *out = s;
+    return RET_SUCCESS;
+}
