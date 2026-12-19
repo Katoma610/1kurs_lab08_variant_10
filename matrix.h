@@ -20,4 +20,6 @@ int array_max(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols,
 int array_sum_main_diag(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols, int* out);
 int array_sum_sec_diag(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols, int* out);
 
+int array_print(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols);
+
 #endif

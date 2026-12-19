@@ -1,4 +1,5 @@
 #include "matrix.h"
+#include <stdio.h>
 
 int fill_a(int a[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols) {
     if (rows > MAX_ROWS || cols > MAX_COLS) {
@@ -129,5 +130,25 @@ int array_sum_sec_diag(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const siz
     }
 
     *out = s;
+    return RET_SUCCESS;
+}
+
+int array_print(int arr[MAX_ROWS][MAX_COLS], const size_t rows, const size_t cols) {
+    if (rows > MAX_ROWS || cols > MAX_COLS) {
+        return RET_FAIL;
+    }
+
+    if (rows == 0 || cols == 0) {
+        return RET_SUCCESS;
+    }
+
+    for (size_t i = 0; i < rows; i++) {
+        for (size_t j = 0; j < cols; j++) {
+            printf(" %d", arr[i][j]);
+        }
+
+        putchar('\n');
+    }
+
     return RET_SUCCESS;
 }
